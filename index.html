@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dotta Team | Kick Boxing - K1 - Furia</title>
+  <meta name="description" content="Dotta Team Kick Boxing & K1 en Lomas del Mirador. Clases grupales, personalizadas, seminarios y competencia con el Prof. Leo Dotta." />
+  <link rel="icon" type="image/jpeg" href="logodotta.jpg" />
+
+  <!-- Tipografías deportivas de alto impacto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-black: #05070d;
+      --bg-dark: #0a0f1d;
+      --bg-card: #0e1528;
+      --blue-core: #0d24c9;
+      --blue-bright: #1d4ed8;
+      --blue-glow: #3b82f6;
+      --text-white: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-subtle: rgba(29, 78, 216, 0.35);
+      --frame-size: 7px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      overflow-x: hidden;
+      padding: var(--frame-size);
+      position: relative;
+    }
+
+    /* BORDE PERIMETRAL ESTILO MARCO CON IDENTIDAD DEL LOGO */
+    .page-frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border: var(--frame-size) solid var(--blue-core);
+      box-shadow:
+        inset 0 0 0 2px #000000,
+        inset 0 0 18px rgba(29, 78, 216, 0.65);
+    }
+
+    /* BARRA DE NAVEGACIÓN SUPERIOR */
+    header {
+      position: sticky;
+      top: var(--frame-size);
+      z-index: 1000;
+      background: rgba(5, 7, 13, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--blue-core);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-bright);
+      box-shadow: 0 0 12px rgba(29, 78, 216, 0.7);
+      background: #000;
+    }
+
+    .brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blue-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-glow);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* PORTADA CON SLIDESHOW AUTOMÁTICO CADA 3 SEGUNDOS */
+    .hero {
+      position: relative;
+      height: 86vh;
+      min-height: 540px;
+      max-height: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border-bottom: 3px solid var(--blue-core);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+      transform: scale(1.03);
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 7, 13, 0.55) 0%,
+        rgba(5, 7, 13, 0.72) 55%,
+        rgba(5, 7, 13, 0.96) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 780px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-badge {
+      background: var(--blue-core);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid var(--blue-glow);
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1.02;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero h1 span {
+      color: var(--blue-glow);
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 18px;
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid var(--blue-glow);
+      transition: all 0.3s;
+    }
+
+    .dot.active {
+      background: var(--blue-glow);
+      width: 26px;
+      border-radius: 999px;
+    }
+
+    /* BOTONES GENERALES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-core), var(--blue-bright));
+      color: #fff;
+      border: 1px solid var(--blue-glow);
+      box-shadow: 0 6px 20px rgba(13, 36, 201, 0.55);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      border: 1px solid #4ade80;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-insta {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      color: #fff;
+      border: 1px solid var(--blue-glow);
+    }
+
+    /* ESTRUCTURA DE SECCIONES */
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      position: relative;
+    }
+
+    .section-divider {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue-core), var(--blue-glow), var(--blue-core), transparent);
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--blue-glow);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .section-title span {
+      color: var(--blue-glow);
+    }
+
+    .section-desc {
+      max-width: 740px;
+      margin: 12px auto 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    /* SECCIÓN PROFESOR LEO DOTTA */
+    .prof-card {
+      background: linear-gradient(145deg, var(--bg-dark), var(--bg-card));
+      border: 2px solid var(--blue-core);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prof-watermark {
+      position: absolute;
+      right: -25px;
+      bottom: -25px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .prof-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 16px;
+    }
+
+    .prof-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.1rem;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .dojo-sponsor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(13, 36, 201, 0.25);
+      border: 1px solid var(--blue-glow);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .achievement-item {
+      background: rgba(5, 7, 13, 0.75);
+      border-left: 4px solid var(--blue-bright);
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .achievement-item span.icon {
+      color: var(--blue-glow);
+      font-size: 1.15rem;
+    }
+
+    /* GRILLAS MULTIMEDIA (FOTOS Y VIDEOS) */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-glow);
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #070b14;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .photo-box.landscape {
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s;
+    }
+
+    .media-card:hover .photo-box img {
+      transform: scale(1.04);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 430px;
+      background: #03050a;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--bg-dark);
+      flex-grow: 1;
+    }
+
+    .media-caption strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    .sub-block-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--blue-glow);
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* SECCIÓN REDES Y CONTACTO DIRECTO */
+    .social-banner {
+      background: linear-gradient(135deg, #070d1f 0%, #0d24c9 100%);
+      border: 2px solid var(--blue-glow);
+      border-radius: 18px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(13, 36, 201, 0.35);
+    }
+
+    .social-banner h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .social-banner p {
+      color: #e2e8f0;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* GRILLA DE HORARIOS */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .schedule-card {
+      background: var(--bg-card);
+      border: 2px solid var(--blue-core);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .schedule-days {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--blue-glow);
+      margin-bottom: 16px;
+      letter-spacing: 0.8px;
+    }
+
+    .time-slot {
+      background: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .time-slot:last-child {
+      margin-bottom: 0;
+    }
+
+    .schedule-footer-note {
+      background: rgba(13, 36, 201, 0.2);
+      border: 1.5px dashed var(--blue-glow);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #fff;
+    }
+
+    .schedule-footer-note a {
+      color: #4ade80;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+
+    /* TEXTO ENTRENAMIENTO Y DOJO */
+    .dojo-info-box {
+      background: linear-gradient(160deg, var(--bg-dark), var(--bg-card));
+      border: 2px solid var(--blue-core);
+      border-radius: 18px;
+      padding: 32px 26px;
+    }
+
+    .dojo-info-box p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .dojo-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .pillar {
+      background: rgba(5, 7, 13, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pillar h4 {
+      font-family: 'Oswald', sans-serif;
+      color: var(--blue-glow);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 0.88rem;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* MAPA DE UBICACIÓN */
+    .map-wrapper {
+      border: 2px solid var(--blue-core);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-card);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .map-address-bar {
+      background: var(--bg-dark);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .map-address-bar strong {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
+    }
+
+    /* FOOTER CON FIRMA SOLICITADA */
+    footer {
+      background: #030408;
+      border-top: 2px solid var(--blue-core);
+      padding: 26px 16px 34px;
+      text-align: center;
+    }
+
+    .creator-link {
+      display: inline-block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .creator-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* BOTÓN FLOTANTE DE WHATSAPP */
+    .floating-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      background: #16a34a;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+      border: 2px solid #86efac;
+      transition: transform 0.2s;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.08);
+    }
+
+    /* MODAL PARA AMPLIAR FOTOS */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 2px solid var(--blue-glow);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: var(--blue-core);
+      color: #fff;
+      border: none;
+      font-size: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BORDE AZUL Y NEGRO EN TODA LA PÁGINA -->
+  <div class="page-frame" aria-hidden="true"></div>
+
+  <!-- ENCABEZADO (LOGO ARRIBA DE TODO EN EL BORDE) -->
+  <header>
+    <a href="#inicio" class="brand-box">
+      <img src="logodotta.jpg" alt="Logo Dotta Team" class="brand-logo" />
+      <div>
+        <div class="brand-title">DOTTA TEAM</div>
+        <span class="brand-sub">KICK BOXING · K1 · FURIA</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#profesor">Profesor</a>
+      <a href="#seminarios">Seminarios</a>
+      <a href="#personalizadas">Personalizadas</a>
+      <a href="#grupales">Grupales</a>
+      <a href="#competencia">Competencia</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+  </header>
+
+  <!-- 1. PORTADA CON 3 FOTOS QUE CAMBIAN SUAVEMENTE CADA 3 SEGUNDOS (SIN LOGO ENCIMA) -->
+  <div id="inicio" class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image: url('grupodotta.jpeg');"></div>
+      <div class="hero-slide" style="background-image: url('logodotta2.jpeg');"></div>
+      <div class="hero-slide" style="background-image: url('grupodotta2.jpeg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-badge">Lomas del Mirador · Dojo Serpiente</span>
+      <h1>DOTTA <span>TEAM</span></h1>
+      <p>Kick Boxing &amp; K1. Entrenamiento real, técnica de combate, disciplina y preparación física para todos los niveles.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5491156262557?text=Hola%20Dotta%20Team!%20Quisiera%20consultar%20por%20las%20clases%20de%20Kick%20Boxing." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          WhatsApp Directo
+        </a>
+        <a href="#horarios" class="btn btn-primary">
+          Ver Horarios
+        </a>
+      </div>
+    </div>
+
+    <div class="slide-dots" aria-hidden="true">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- 2. SECCIÓN PROFESOR LEO DOTTA + 5 FOTOS -->
+  <section id="profesor">
+    <div class="section-header">
+      <span class="section-tag">Liderazgo &amp; Trayectoria</span>
+      <h2 class="section-title">Profesor <span>Leo Dotta</span></h2>
+    </div>
+
+    <div class="prof-card">
+      <img src="logodotta.jpg" alt="" class="prof-watermark" />
+      <div class="prof-top">
+        <div>
+          <h3 class="prof-name">Leo Dotta</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">Director e Instructor Principal · Kick Boxing &amp; K1</p>
+        </div>
+        <div class="dojo-sponsor-badge">
+          🐍 Patrocina y representa al Dojo Serpiente
+        </div>
+      </div>
+
+      <div class="achievements-grid">
+        <div class="achievement-item"><span class="icon">🏆</span> Campeón WKC</div>
+        <div class="achievement-item"><span class="icon">🏆</span> Campeón Supreme Warriors</div>
+        <div class="achievement-item"><span class="icon">🏆</span> Campeón Copa Main Event</div>
+        <div class="achievement-item"><span class="icon">🇦🇷</span> Selección Argentina 64 kg</div>
+        <div class="achievement-item"><span class="icon">🥋</span> Cinturón Negro 2° Dan</div>
+        <div class="achievement-item"><span class="icon">🥊</span> Experiencia Real en Combate</div>
+      </div>
+    </div>
+
+    <h3 class="sub-block-title">Galería del Profesor</h3>
+    <div class="grid-5">
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leopatadaenlacabeza.jpg" alt="Leo Dotta 1" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leopegandoparaguayo.jpg" alt="Leo Dotta 2" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leorodillazo.jpg" alt="Leo Dotta 3" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leopegando.jpg" alt="Leo Dotta 4" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leocopa.jpg" alt="Leo Dotta 5" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 3. SECCIÓN SEMINARIOS + 3 VIDEOS -->
+  <section id="seminarios">
+    <div class="section-header">
+      <span class="section-tag">Perfeccionamiento Técnico</span>
+      <h2 class="section-title"><span>Seminarios</span></h2>
+      <p class="section-desc">
+        Jornadas intensivas donde el Prof. Leo Dotta desglosa y explica cada técnica paso a paso: desplazamientos, combinaciones de puño y pierna, defensa, contragolpe y estrategia de ring. Porque en el combate real la potencia sin precisión no alcanza: acá pulimos cada detalle para que cada golpe tenga intención, inteligencia y corazón de campeón.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="media-card">
+        <div class="video-box">
+          <video src="seminario2.mp4" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="media-caption">
+          <strong>Seminario Técnico #1</strong>
+          Explicación y corrección de low kick, distancia y combinaciones.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="video-box">
+          <video src="seminario.mp4" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="media-caption">
+          <strong>Seminario Técnico #2</strong>
+          Trabajo táctico de K1 y lectura de combate en el ring.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="video-box">
+          <video src="seminario1.mp4" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="media-caption">
+          <strong>Seminario Técnico #3</strong>
+          Drills aplicados y perfeccionamiento para alumnos y competidores.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 4. SECCIÓN CLASES PERSONALIZADAS (CONSULTAR) + VIDEOS -->
+  <section id="personalizadas">
+    <div class="section-header">
+      <span class="section-tag">Atención 1 a 1</span>
+      <h2 class="section-title">Clases Personalizadas <span>(Consultar)</span></h2>
+      <p class="section-desc">
+        Entrenamientos diseñados a medida según tus objetivos, horarios y nivel actual: técnica pura, manopleo intensivo, puesta a punto física o preparación específica para competencia.
+      </p>
+      <div style="margin-top: 18px;">
+        <a href="https://wa.me/5491156262557?text=Hola%20Leo!%20Quisiera%20consultar%20por%20las%20clases%20personalizadas." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          Consultar Disponibilidad por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="grid-2-3">
+      <div class="media-card">
+        <div class="video-box">
+          <video src="tiagopersonalizada.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="nanomanopla.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="alanpersonalizada.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 5. SECCIÓN CLASES GRUPALES + 3 VIDEOS Y 3 FOTOS -->
+  <section id="grupales">
+    <div class="section-header">
+      <span class="section-tag">Energía de Equipo</span>
+      <h2 class="section-title">Clases <span>Grupales</span></h2>
+      <p class="section-desc">
+        Entrená rodeado de la mejor energía en cada turno. Técnica, bolsa, trabajo en pareja, acondicionamiento físico y compañerismo en cada round.
+      </p>
+    </div>
+
+    <h3 class="sub-block-title">Videos de Entrenamiento Grupal</h3>
+    <div class="grid-2-3">
+      <div class="media-card">
+        <div class="video-box">
+          <video src="clasegrupal.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="clasegrupal2.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="clasegrupal3.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-block-title">Fotos del Equipo en el Dojo</h3>
+    <div class="grid-3">
+      <div class="media-card">
+        <div class="photo-box landscape" onclick="openLightbox(this)">
+          <img src="grupodotta.jpeg" alt="Clase Grupal 1" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box landscape" onclick="openLightbox(this)">
+          <img src="grupodotta2.jpeg" alt="Clase Grupal 2" />
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="photo-box landscape" onclick="openLightbox(this)">
+          <img src="nanoacostado.jpeg" alt="Clase Grupal 3" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 6. SECCIÓN ALUMNOS EN COMPETENCIA + 18 FOTOS Y 5 VIDEOS -->
+  <section id="competencia">
+    <div class="section-header">
+      <span class="section-tag">Representando los Colores</span>
+      <h2 class="section-title">Alumnos en <span>Competencia</span></h2>
+      <p class="section-desc">
+        El esfuerzo de cada entrenamiento llevado arriba del ring y el tatami. Orgullo por cada peleador que deja el corazón en cada presentación representando a Dotta Team.
+      </p>
+    </div>
+
+    <h3 class="sub-block-title">Fotos de Competencia</h3>
+    <div class="grid-2-3">
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="tiagocampeon.jpg" alt="Thiago campeón" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #1 · Dotta Team</strong>
+          Thiago, el campeón, defendiendo lo suyo con garra y técnica arriba del ring.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="leonabrazo.jpeg" alt="Compañerismo en el dojo" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #2 · Dotta Team</strong>
+          Compañerismo y apoyo mutuo: los valores que enseñamos y vivimos cada día en el dojo.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="pequepesaje.jpg" alt="Peque en el pesaje" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #3 · Dotta Team</strong>
+          Peque en modo bestia en el pesaje. ¡Tremendo progreso físico y disciplina!
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="tiagotunel.jpeg" alt="Thiago ingresando al combate" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #4 · Dotta Team</strong>
+          Experiencias únicas e inolvidables que nos brinda el deporte de combate.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="ivanpesaje.jpeg" alt="Iván en el pesaje" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #5 · Dotta Team</strong>
+          Iván cumpliendo con profesionalismo y compromiso el peso pactado.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="ezemedalla.jpg" alt="Ezequiel Dotta con medalla" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #6 · Dotta Team</strong>
+          Excelente preparación física y técnica del competidor Ezequiel Dotta.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="nanoganando.jpg" alt="Nano ganando" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #7 · Dotta Team</strong>
+          Nano llevándose la victoria por decisión unánime tras una gran presentación.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="fedesogaring.jpg" alt="Fede en el ring" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #8 · Dotta Team</strong>
+          Momentos de adrenalina y alegría que solo nos regala este deporte.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="ilanganando.jpg" alt="Ilán ganador por K.O." />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #9 · Dotta Team</strong>
+          Ilán ganador por K.O. a los 30 segundos del primer round. ¡Contundencia total!
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="ivanring.jpeg" alt="Iván en el ring" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #10 · Dotta Team</strong>
+          Pelea durísima para Iván: nos llevamos la victoria tras un combate muy cerrado.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="chinofede.jpeg" alt="Chino y Fede" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #11 · Dotta Team</strong>
+          Amistades reales y hermandad que se forjan dentro y fuera del ring.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="lautiesquina.jpeg" alt="Chino debutando con la esquina" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #12 · Dotta Team</strong>
+          Chino debutando arriba del ring con todo el equipo firme en su esquina.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="majosaliendo.jpeg" alt="Majo saliendo a pelear" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #13 · Dotta Team</strong>
+          Majo enfocada, decidida y lista para salir a buscar el combate.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="fedepegando.jpeg" alt="Fede combatiendo" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #14 · Dotta Team</strong>
+          Fede aprovechando su distancia y aplicando en pelea todo lo trabajado en el dojo.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="majoyleo.jpeg" alt="Leo y Majo mentalizados" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #15 · Dotta Team</strong>
+          Profe y alumna mentalizados y listos para dejar todo y traer el triunfo a casa.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="majopesaje.jpeg" alt="Majo en el pesaje" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #16 · Dotta Team</strong>
+          Majo cumpliendo con sus responsabilidades y demostrando gran compromiso.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="meluyleo.jpeg" alt="Melu debutando junto a Leo" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #17 · Dotta Team</strong>
+          Debutante lista para subir al ring, disfrutar la experiencia y dejarlo todo.
+        </div>
+      </div>
+
+      <div class="media-card">
+        <div class="photo-box" onclick="openLightbox(this)">
+          <img src="ezerecto.jpeg" alt="Eze tirando un recto" />
+        </div>
+        <div class="media-caption">
+          <strong>Competidor #18 · Dotta Team</strong>
+          Eze aprovechando al máximo su potencia, precisión y fuerza de golpeo.
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub-block-title">Videos de Competencia</h3>
+    <div class="grid-2-3">
+      <div class="media-card">
+        <div class="video-box">
+          <video src="damicompetencia.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="leoncalentando.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="ezecalentando.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="nanocalentando.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="video-box">
+          <video src="majoentradaencalor.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 7. BOTONES DE WHATSAPP E INSTAGRAM -->
+  <section id="contacto">
+    <div class="social-banner">
+      <h3>Conectá con Dotta Team</h3>
+      <p>Escribinos directo por WhatsApp o seguí el día a día de nuestros entrenamientos y peleas en Instagram.</p>
+      <div class="social-buttons">
+        <a href="https://wa.me/5491156262557?text=Hola%20Dotta%20Team!%20Quiero%20sumarme%20a%20entrenar." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          💬 WhatsApp: 11 5626-2557
+        </a>
+        <a href="https://www.instagram.com/leodotta11/" target="_blank" rel="noopener" class="btn btn-insta">
+          📸 Instagram @leodotta11
+        </a>
+        <a href="https://www.instagram.com/dotta_team/" target="_blank" rel="noopener" class="btn btn-insta">
+          🥊 Instagram @dotta_team
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 8. GRILLA DE HORARIOS DE CLASES -->
+  <section id="horarios">
+    <div class="section-header">
+      <span class="section-tag">Organizá tu Semana</span>
+      <h2 class="section-title">Horarios de <span>Clases</span></h2>
+    </div>
+
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="schedule-days">Lunes, Miércoles y Viernes</div>
+        <div class="time-slot">10:30 AM</div>
+        <div class="time-slot">19:30 PM</div>
+      </div>
+
+      <div class="schedule-card">
+        <div class="schedule-days">Martes y Jueves</div>
+        <div class="time-slot">17:00 PM</div>
+        <div class="time-slot">19:00 PM</div>
+      </div>
+    </div>
+
+    <div class="schedule-footer-note">
+      ¡Consultar por tu clase personalizada!
+      <a href="https://wa.me/5491156262557?text=Hola!%20Quiero%20consultar%20por%20mi%20clase%20personalizada." target="_blank" rel="noopener">Escribinos acá</a>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 9. TEXTO SOBRE ENTRENAMIENTO Y AMBIENTE DEL DOJO -->
+  <section id="nosotros">
+    <div class="section-header">
+      <span class="section-tag">Nuestra Filosofía</span>
+      <h2 class="section-title">Mucho Más Que <span>Un Gimnasio</span></h2>
+    </div>
+
+    <div class="dojo-info-box">
+      <p>
+        En <strong>Dotta Team</strong> realizamos un entrenamiento integral que combina técnica de <strong>Kick Boxing y K1</strong> con <strong>acondicionamiento físico y circuitos funcionales</strong> de alta intensidad, pensados para desarrollar fuerza, resistencia, velocidad, coordinación y confianza en vos mismo.
+      </p>
+      <p>
+        Nuestras clases son de <strong>género mixto</strong> y están <strong>100% adaptadas a todos los niveles y edades</strong>: tanto si nunca te pusiste un par de guantes y querés arrancar desde cero para mejorar tu salud y descargar tensiones, como si buscás superarte físicamente o prepararte para competir.
+      </p>
+      <p>
+        Contamos con <strong>equipamiento completo y de primer nivel</strong> (bolsas, focos, escudos, protecciones y espacio preparado para el trabajo técnico y físico), sumado a un <strong>ambiente de compañerismo, respeto y superación constante</strong> donde todos tiramos para el mismo lado. Si buscás el mejor dojo para entrenar con seriedad, buena energía y resultados reales, <strong>¡te esperamos para entrenar de la mejor manera!</strong>
+      </p>
+
+      <div class="dojo-pillars">
+        <div class="pillar">
+          <h4>Todos los Niveles y Edades</h4>
+          <p>Progresión cuidada desde tu primer día, sin importar tu experiencia previa.</p>
+        </div>
+        <div class="pillar">
+          <h4>Género Mixto</h4>
+          <p>Un espacio abierto, respetuoso y motivador para hombres y mujeres por igual.</p>
+        </div>
+        <div class="pillar">
+          <h4>Equipamiento Completo</h4>
+          <p>Todo lo necesario para entrenar técnica de golpeo, circuitos y potencia.</p>
+        </div>
+        <div class="pillar">
+          <h4>El Mejor Dojo</h4>
+          <p>Disciplina marcial, sentido de pertenencia y el respaldo de un equipo ganador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 10. MAPA DE UBICACIÓN (QUINTANA 2790, LOMAS DEL MIRADOR) -->
+  <section id="ubicacion">
+    <div class="section-header">
+      <span class="section-tag">Cómo Llegar</span>
+      <h2 class="section-title">Nuestra <span>Ubicación</span></h2>
+    </div>
+
+    <div class="map-wrapper">
+      <div class="map-address-bar">
+        <div>
+          <strong>📍 Quintana 2790, Lomas del Mirador</strong>
+          <div style="color: var(--text-muted); font-size: 0.85rem;">Provincia de Buenos Aires</div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Quintana+2790,+Lomas+del+Mirador,+Buenos+Aires" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 10px 16px; font-size: 0.8rem;">
+          Abrir en Google Maps
+        </a>
+      </div>
+
+      <iframe
+        class="map-frame"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Quintana%202790,%20Lomas%20del%20Mirador,%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER CON FIRMA Y LINK A TU WHATSAPP -->
+  <footer>
+    <a href="https://wa.me/5491169654968?text=Hola%20Nano!%20Vi%20la%20p%C3%A1gina%20de%20Dotta%20Team%20y%20me%20gustar%C3%ADa%20consultar%20por%20una%20web." target="_blank" rel="noopener" class="creator-link">
+      Página creada por Nano System
+    </a>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/5491156262557?text=Hola%20Dotta%20Team!%20Quisiera%20info%20sobre%20las%20clases." target="_blank" rel="noopener" class="floating-wa" aria-label="Contactar por WhatsApp">
+    💬
+  </a>
+
+  <!-- VISOR DE FOTOS EN PANTALLA COMPLETA -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" />
+  </div>
+
+  <script>
+    // CARRUSEL AUTOMÁTICO DE PORTADA CADA 3 SEGUNDOS (TRANSICIÓN SUAVE)
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+
+    setInterval(() => {
+      slides[currentSlide].classList.remove('active');
+      dots[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dots[currentSlide].classList.add('active');
+    }, 3000);
+
+    // VISOR DE FOTOS AMPLIADAS (TOMA LA IMAGEN DIRECTO DEL ELEMENTO CLICKEADO)
+    function openLightbox(container) {
+      const img = container.querySelector('img');
+      if (!img) return;
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.src = img.src;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

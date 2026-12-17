@@ -1,0 +1,3 @@
+;/*FB_PKG_DELIM*/
+
+__d("FDSLink.react",["CometLink.react","react","react-compiler-runtime"],(function(t,n,r,o,a,i,l){"use strict";var e=["ref"],s=["disabled"],u,c=u||(u=o("react"));function d(t){var n=o("react-compiler-runtime").c(11),a,i;n[0]!==t?(i=t.ref,a=babelHelpers.objectWithoutPropertiesLoose(t,e),n[0]=t,n[1]=a,n[2]=i):(a=n[1],i=n[2]);var l,u;if(n[3]!==a){var d=a;l=d.disabled,u=babelHelpers.objectWithoutPropertiesLoose(d,s),n[3]=a,n[4]=l,n[5]=u}else l=n[4],u=n[5];var m=u["aria-disabled"]===!0||l===!0?!0:void 0,p=l===!0?void 0:a.href,_;return n[6]!==i||n[7]!==u||n[8]!==m||n[9]!==p?(_=c.jsx(r("CometLink.react"),babelHelpers.extends({},u,{"aria-disabled":m,disabled:void 0,href:p,ref:i})),n[6]=i,n[7]=u,n[8]=m,n[9]=p,n[10]=_):_=n[10],_}l.default=d}),98);

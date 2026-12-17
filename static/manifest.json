@@ -1,0 +1,23 @@
+{
+  "id": "/static/admin.html",
+  "short_name": "Barrios Team",
+  "name": "Barrios Team - Panel Admin",
+  "icons": [
+    {
+      "src": "BARRIOSLOGOPNG.png",
+      "type": "image/png",
+      "sizes": "720x739",
+      "purpose": "any"
+    },
+    {
+      "src": "BARRIOSLOGOPNG.png",
+      "type": "image/png",
+      "sizes": "192x192 512x512",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "/static/admin.html",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "display": "standalone"
+}
